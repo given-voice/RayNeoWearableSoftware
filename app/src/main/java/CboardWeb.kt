@@ -32,6 +32,48 @@ object CboardWeb {
         "(function(){try{window.speechSynthesis.speak=function(){};}catch(e){}" +
         "HTMLMediaElement.prototype.play=function(){return Promise.resolve();};})();"
 
+    // NO-BAR BRANCH: with "Hide the output bar" on, Cboard hides the bar but its scanner still keeps it
+    // as a scan stop, so every other Tab lands on an invisible (0x0) element and nothing is highlighted.
+    // (Removing the element breaks scanning altogether.) This watches for the scanner landing on a
+    // zero-size stop and presses the next key right away: the same movement key if one was just
+    // pressed, otherwise Tab (for example after a selection resets the scan to the first stop).
+    // Enter and Escape are never repeated. Installed once per page.
+    private const val SKIP_HIDDEN_JS = """
+(function(){
+  if (window.__gvSkipHidden) return;
+  window.__gvSkipHidden = true;
+  var NAMES = {9:'Tab',32:' ',37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown'};
+  var lastKey = 9, retries = 0, replaying = false;
+  document.addEventListener('keydown', function(e){
+    if (replaying) return;
+    lastKey = e.keyCode || e.which || lastKey;
+    retries = 0;
+  }, true);
+  function press(code){
+    var t = document.activeElement || document.body;
+    replaying = true;
+    try {
+      ['keydown','keyup'].forEach(function(type){
+        var ev = new KeyboardEvent(type, {key: NAMES[code] || '', bubbles: true, cancelable: true});
+        Object.defineProperty(ev, 'keyCode', {get: function(){ return code; }});
+        Object.defineProperty(ev, 'which', {get: function(){ return code; }});
+        t.dispatchEvent(ev);
+      });
+    } finally { replaying = false; }
+  }
+  new MutationObserver(function(){
+    var f = document.querySelector('.scanner__focused');
+    if (!f || retries >= 3) return;
+    var r = f.getBoundingClientRect();
+    if (r.width === 0 && r.height === 0) {
+      retries++;
+      var code = NAMES[lastKey] ? lastKey : 9;
+      setTimeout(function(){ press(code); }, 0);
+    }
+  }).observe(document.body, {subtree: true, attributes: true, attributeFilter: ['class']});
+})();
+"""
+
     @SuppressLint("SetJavaScriptEnabled")
     fun configure(web: WebView, label: String, mute: Boolean) {
         WebView.setWebContentsDebuggingEnabled(true) // lets chrome://inspect on the Mac see the page
@@ -48,6 +90,7 @@ object CboardWeb {
             override fun onPageFinished(view: WebView, url: String) {
                 Log.i(TAG, "[$label] page finished: $url")
                 if (mute) view.evaluateJavascript(MUTE_JS, null)
+                view.evaluateJavascript(SKIP_HIDDEN_JS, null)
             }
             override fun onReceivedError(view: WebView, req: WebResourceRequest, err: WebResourceError) {
                 if (req.isForMainFrame) Log.e(TAG, "[$label] load error ${err.errorCode}: ${err.description} (${req.url})")

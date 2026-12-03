@@ -75,6 +75,11 @@ class CboardAutoTest(
         at(1500, "choose manual", js(once(click("MANUAL"))))
         at(1000, "check method", js(once(METHOD_JS)))
         at(1500, "save", js(once(SAVE_AND_MARK_JS)))
+        // NO-BAR BRANCH: switch on Cboard's own "Hide the output bar" (Settings > Display), so the
+        // sentence bar is gone and a selected tile just speaks itself. Runs once, like the steps above.
+        at(2000, "open display settings", js(once(nav("/settings/display"))))
+        at(3000, "hide output bar", js(once(HIDE_OUTPUT_JS)))
+        at(1500, "save display", js(once(click("SAVE"))))
         if (boardJson != null) {
             // Imports Gabe's board once (same situations/phrases as our custom app);
             // after that it is kept in Cboard's storage and this step does nothing.
@@ -101,6 +106,18 @@ class CboardAutoTest(
 
         private const val ENABLE_JS =
             "(function(){var c=document.querySelector('input[type=checkbox]');if(c&&!c.checked){c.click();}return c?c.checked:'no checkbox';})();"
+
+        // Settings > Display > "Hide the output bar": finds that row (the smallest list item that
+        // holds the text and a switch) and turns the switch on if it is off.
+        private const val HIDE_OUTPUT_JS =
+            "(function(){var items=Array.prototype.slice.call(document.querySelectorAll('li'))" +
+            ".filter(function(x){return x.innerText&&x.innerText.indexOf('Hide the output bar')>=0" +
+            "&&x.querySelector('input[type=checkbox]');});" +
+            "if(!items.length)return 'no hide-output item';" +
+            "items.sort(function(a,b){return a.innerText.length-b.innerText.length;});" +
+            "var c=items[0].querySelector('input[type=checkbox]');" +
+            "if(!c.checked){c.click();}" +
+            "return c.checked?'hide-output on':'hide-output NOT on';})();"
 
         private const val OPEN_SELECT_JS =
             "(function(){var els=Array.prototype.slice.call(document.querySelectorAll('[aria-haspopup]'));" +

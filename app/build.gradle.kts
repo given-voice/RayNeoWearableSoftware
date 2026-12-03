@@ -34,11 +34,12 @@ android {
     }
 
     buildTypes {
-        // TEST ONLY (cboard-test branch): install as a SEPARATE app next to the real
-        // GivenVoice app (com.givenvoice.wearable.cboardtest), so nothing is uninstalled.
+        // TEST ONLY (cboard-nobar-test branch): installs as its OWN app
+        // (com.givenvoice.wearable.cboardnobartest), next to both the real GivenVoice app
+        // and the cboard-test build, so nothing is uninstalled or replaced.
         debug {
-            applicationIdSuffix = ".cboardtest"
-            versionNameSuffix = "-cboardtest"
+            applicationIdSuffix = ".cboardnobartest"
+            versionNameSuffix = "-cboardnobartest"
         }
         release {
             optimization {

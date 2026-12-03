@@ -22,8 +22,8 @@ import kotlinx.coroutines.sync.withLock
  * our custom app — and is cached per text, so a repeated tile or sentence
  * plays instantly and offline. New text needs Wi-Fi the first time.
  *
- * Plays on the glasses (or whatever Bluetooth audio they are paired with),
- * not through the ESP32 speaker box, which only knows the 47 stored clips.
+ * The 47 stored phrases are spoken by the ESP32 speaker box (see speak() below). Any other text
+ * plays on the glasses (or whatever Bluetooth audio they are paired with).
  */
 class CboardVoice(
     private val context: Context,
@@ -46,20 +46,35 @@ class CboardVoice(
         }
     }
 
+    // NO-BAR BRANCH: the stored phrases are spoken by the ESP32 speaker box. The phrase number goes
+    // out over Bluetooth LE, exactly like in the main app (BlePhraseSender). Anything that is not one
+    // of the stored phrases, or a failed hand-off, is spoken on the glasses as before.
+    private val phraseSender by lazy { BlePhraseSender(context) }
+
     @JavascriptInterface
     fun speak(id: String, text: String) {
         val clean = text.trim()
         if (clean.isEmpty()) { done(id, failed = false); return }
+        val phrase = PhraseBank.all.firstOrNull { it.text.equals(clean, ignoreCase = true) }
         scope.launch {
-            try {
-                val file = File(context.filesDir, "tts/cboard_%08x.mp3".format(clean.hashCode()))
-                mutex.withLock { if (!file.exists()) ElevenLabsTts.synthesize(clean, file) }
-                play(file) { done(id, failed = false) }
-                Log.i(TAG, "speak ok: \"$clean\"")
-            } catch (e: Exception) {
-                Log.e(TAG, "speak failed: \"$clean\" (${e.message})")
-                done(id, failed = true)
+            if (phrase != null && phraseSender.send(phrase.id)) {
+                Log.i(TAG, "speak via speaker box: #${phrase.id} \"$clean\"")
+                done(id, failed = false)
+            } else {
+                speakOnGlasses(id, clean)
             }
+        }
+    }
+
+    private suspend fun speakOnGlasses(id: String, clean: String) {
+        try {
+            val file = File(context.filesDir, "tts/cboard_%08x.mp3".format(clean.hashCode()))
+            mutex.withLock { if (!file.exists()) ElevenLabsTts.synthesize(clean, file) }
+            play(file) { done(id, failed = false) }
+            Log.i(TAG, "speak ok: \"$clean\"")
+        } catch (e: Exception) {
+            Log.e(TAG, "speak failed: \"$clean\" (${e.message})")
+            done(id, failed = true)
         }
     }
 
