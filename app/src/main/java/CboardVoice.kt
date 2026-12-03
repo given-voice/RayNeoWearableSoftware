@@ -9,6 +9,8 @@ import androidx.lifecycle.LifecycleCoroutineScope
 import androidx.webkit.WebViewCompat
 import androidx.webkit.WebViewFeature
 import java.io.File
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
@@ -22,8 +24,8 @@ import kotlinx.coroutines.sync.withLock
  * our custom app — and is cached per text, so a repeated tile or sentence
  * plays instantly and offline. New text needs Wi-Fi the first time.
  *
- * Plays on the glasses (or whatever Bluetooth audio they are paired with),
- * not through the ESP32 speaker box, which only knows the 47 stored clips.
+ * Stored phrases (and sentences made only of them) are spoken by the ESP32 speaker box; any other
+ * text plays on the glasses (or whatever Bluetooth audio they are paired with). See speak().
  */
 class CboardVoice(
     private val context: Context,
@@ -46,25 +48,56 @@ class CboardVoice(
         }
     }
 
+    // BAR + JBL BRANCH: stored phrases are spoken by the ESP32 speaker box. The phrase number goes out
+    // over Bluetooth LE, like in the main app (BlePhraseSender). The sentence bar joins several phrases
+    // into one string, so the text is split back into stored phrases and they are sent one after
+    // another, each after the previous clip has had time to play. Text that is not made only of stored
+    // phrases, or a failed hand-off, is spoken on the glasses as before.
+    private val phraseSender by lazy { BlePhraseSender(context) }
+    private var boxJob: Job? = null
+
     @JavascriptInterface
     fun speak(id: String, text: String) {
         val clean = text.trim()
         if (clean.isEmpty()) { done(id, failed = false); return }
+        val phrases = PhraseTimings.splitIntoPhrases(clean)
         scope.launch {
-            try {
-                val file = File(context.filesDir, "tts/cboard_%08x.mp3".format(clean.hashCode()))
-                mutex.withLock { if (!file.exists()) ElevenLabsTts.synthesize(clean, file) }
-                play(file) { done(id, failed = false) }
-                Log.i(TAG, "speak ok: \"$clean\"")
-            } catch (e: Exception) {
-                Log.e(TAG, "speak failed: \"$clean\" (${e.message})")
-                done(id, failed = true)
+            boxJob?.cancel()
+            if (phrases != null) {
+                boxJob = launch { speakOnBox(id, clean, phrases) }
+            } else {
+                speakOnGlasses(id, clean)
             }
+        }
+    }
+
+    private suspend fun speakOnBox(id: String, clean: String, phrases: List<Phrase>) {
+        for ((i, p) in phrases.withIndex()) {
+            if (!phraseSender.send(p.id)) {
+                speakOnGlasses(id, clean)          // Bluetooth not available: use the glasses instead
+                return
+            }
+            Log.i(TAG, "speak via speaker box [${i + 1}/${phrases.size}]: #${p.id} \"${p.text}\"")
+            if (i < phrases.lastIndex) delay(PhraseTimings.ms(p.id) + BOX_LATENCY_MS)
+        }
+        done(id, failed = false)
+    }
+
+    private suspend fun speakOnGlasses(id: String, clean: String) {
+        try {
+            val file = File(context.filesDir, "tts/cboard_%08x.mp3".format(clean.hashCode()))
+            mutex.withLock { if (!file.exists()) ElevenLabsTts.synthesize(clean, file) }
+            play(file) { done(id, failed = false) }
+            Log.i(TAG, "speak ok: \"$clean\"")
+        } catch (e: Exception) {
+            Log.e(TAG, "speak failed: \"$clean\" (${e.message})")
+            done(id, failed = true)
         }
     }
 
     @JavascriptInterface
     fun cancel() {
+        scope.launch { boxJob?.cancel(); boxJob = null }
         web.post { player?.release(); player = null }
     }
 
@@ -86,6 +119,13 @@ class CboardVoice(
 
     companion object {
         private const val TAG = "CboardTest"
+        /**
+         * Extra wait after each clip before the next phrase is sent. The ESP32 hears a request
+         * 0.7-1.9 s after it is sent (3 measurements), so waiting clip length + 2.3 s means the next
+         * request can never cut the clip off. It leaves pauses between phrases; a queue in the ESP32
+         * firmware would remove them.
+         */
+        private const val BOX_LATENCY_MS = 2300L
         /** Set only when the WebView can't run a script at document start. */
         var startScriptFallback: String? = null
     }

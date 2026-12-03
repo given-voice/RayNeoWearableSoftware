@@ -29,7 +29,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="Cboard Test"
+        android:label="Cboard Bar JBL"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.GivenVoice">
@@ -56,7 +56,7 @@
 
         <!-- TEST ONLY (cboard-test branch): Cboard feasibility test screens.
              They show up in the glasses' app list as "Cboard Test A/B". -->
-        <activity android:name=".CboardSingleActivity" android:exported="true" android:label="Cboard Test A">
+        <activity android:name=".CboardSingleActivity" android:exported="true" android:label="Cboard Bar JBL">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
         </activity>
         <activity android:name=".CboardMirrorActivity" android:exported="true" android:label="Cboard Test B">
