@@ -29,7 +29,7 @@
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
-        android:label="@string/app_name"
+        android:label="Cboard Test"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.GivenVoice">
@@ -40,12 +40,11 @@
 
         <activity
             android:name=".MainActivity"
+            android:label="GV Custom (test)"
             android:exported="true"
             android:launchMode="singleTop">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
+            <!-- TEST BUILD: no launcher icon here, so the only icon on the glasses is
+                 "Cboard Test A" (the Cboard version). The custom app stays in the code unchanged. -->
             <!-- Plugging in the switch box opens the app and grants USB permission. -->
             <intent-filter>
                 <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
@@ -53,6 +52,15 @@
             <meta-data
                 android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
                 android:resource="@xml/usb_device_filter" />
+        </activity>
+
+        <!-- TEST ONLY (cboard-test branch): Cboard feasibility test screens.
+             They show up in the glasses' app list as "Cboard Test A/B". -->
+        <activity android:name=".CboardSingleActivity" android:exported="true" android:label="Cboard Test A">
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent-filter>
+        </activity>
+        <activity android:name=".CboardMirrorActivity" android:exported="true" android:label="Cboard Test B">
+            <!-- TEST BUILD: icon hidden (early two-WebView experiment). -->
         </activity>
 
     </application>

@@ -234,6 +234,10 @@ class MainActivity : BaseMirrorActivity<ActivityMainBinding>() {
                     when {
                         action is TempleAction.DoubleClick && currentSituation != null ->
                             showSituationPicker()
+                        // Double-tap on the situation list exits the app, so it can be
+                        // left without USB (restored from the Oct 6 fix).
+                        action is TempleAction.DoubleClick ->
+                            finish()
                         else -> fixPosFocusTracker?.handleFocusTargetEvent(action)
                     }
                 }

@@ -1,0 +1,386 @@
+[
+ {
+  "id": "gv-home",
+  "name": "Gabe's Phrases",
+  "author": "Given Voice",
+  "email": "",
+  "isPublic": false,
+  "hidden": false,
+  "tiles": [
+   {
+    "id": "gv-home-t1",
+    "label": "Physical discomfort",
+    "loadBoard": "gv-sit-1",
+    "backgroundColor": "rgb(187, 222, 251)"
+   },
+   {
+    "id": "gv-home-t2",
+    "label": "Personal care",
+    "loadBoard": "gv-sit-2",
+    "backgroundColor": "rgb(187, 222, 251)"
+   },
+   {
+    "id": "gv-home-t3",
+    "label": "Nurse/aide check-in",
+    "loadBoard": "gv-sit-3",
+    "backgroundColor": "rgb(187, 222, 251)"
+   },
+   {
+    "id": "gv-home-t4",
+    "label": "Medication request",
+    "loadBoard": "gv-sit-4",
+    "backgroundColor": "rgb(187, 222, 251)"
+   },
+   {
+    "id": "gv-home-t5",
+    "label": "Morning",
+    "loadBoard": "gv-sit-5",
+    "backgroundColor": "rgb(187, 222, 251)"
+   },
+   {
+    "id": "gv-home-t6",
+    "label": "Therapy session",
+    "loadBoard": "gv-sit-6",
+    "backgroundColor": "rgb(187, 222, 251)"
+   },
+   {
+    "id": "gv-home-t7",
+    "label": "Family / visitor interaction",
+    "loadBoard": "gv-sit-7",
+    "backgroundColor": "rgb(187, 222, 251)"
+   },
+   {
+    "id": "gv-home-t8",
+    "label": "Health update sharing",
+    "loadBoard": "gv-sit-8",
+    "backgroundColor": "rgb(187, 222, 251)"
+   },
+   {
+    "id": "gv-home-t9",
+    "label": "Equipment issue",
+    "loadBoard": "gv-sit-9",
+    "backgroundColor": "rgb(255, 205, 210)"
+   }
+  ]
+ },
+ {
+  "id": "gv-sit-1",
+  "name": "Physical discomfort",
+  "author": "Given Voice",
+  "email": "",
+  "isPublic": false,
+  "hidden": false,
+  "tiles": [
+   {
+    "id": "gv-1-p12",
+    "label": "Can you adjust my head?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-1-p13",
+    "label": "Can you adjust my legs?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-1-p14",
+    "label": "Can you adjust my arms?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-1-p11",
+    "label": "Can I sit up?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-1-p7",
+    "label": "Can you dry my eyes?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-1-p8",
+    "label": "Can you wipe my nose?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   }
+  ]
+ },
+ {
+  "id": "gv-sit-2",
+  "name": "Personal care",
+  "author": "Given Voice",
+  "email": "",
+  "isPublic": false,
+  "hidden": false,
+  "tiles": [
+   {
+    "id": "gv-2-p1",
+    "label": "I need changed.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-2-p5",
+    "label": "Can I have a bed bath?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-2-p4",
+    "label": "Can you apply deodorant?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-2-p6",
+    "label": "Can I have a new shirt?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-2-p27",
+    "label": "Can you check and change my catheter?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   }
+  ]
+ },
+ {
+  "id": "gv-sit-3",
+  "name": "Nurse/aide check-in",
+  "author": "Given Voice",
+  "email": "",
+  "isPublic": false,
+  "hidden": false,
+  "tiles": [
+   {
+    "id": "gv-3-p31",
+    "label": "Who is the nurse?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-3-p32",
+    "label": "Who is the aide?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-3-p30",
+    "label": "Who works next shift?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-3-p22",
+    "label": "When can I get my meds?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-3-p1",
+    "label": "I need changed.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   }
+  ]
+ },
+ {
+  "id": "gv-sit-4",
+  "name": "Medication request",
+  "author": "Given Voice",
+  "email": "",
+  "isPublic": false,
+  "hidden": false,
+  "tiles": [
+   {
+    "id": "gv-4-p22",
+    "label": "When can I get my meds?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-4-p23",
+    "label": "What meds am I getting?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-4-p24",
+    "label": "Can I have Voltarin on my legs?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-4-p25",
+    "label": "Can I have a Zofran?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-4-p26",
+    "label": "Can I have a breathing treatment?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   }
+  ]
+ },
+ {
+  "id": "gv-sit-5",
+  "name": "Morning",
+  "author": "Given Voice",
+  "email": "",
+  "isPublic": false,
+  "hidden": false,
+  "tiles": [
+   {
+    "id": "gv-5-p2",
+    "label": "Can you wash my face?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-5-p3",
+    "label": "Can you brush my teeth?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-5-p22",
+    "label": "When can I get my meds?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-5-p23",
+    "label": "What meds am I getting?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-5-p21",
+    "label": "Can I have water?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-5-p37",
+    "label": "Good morning! I hope you had a great night.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-5-p36",
+    "label": "Have a great day!",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-5-p40",
+    "label": "I love you!",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-5-p41",
+    "label": "I had a great night.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-5-p45",
+    "label": "I slept really well.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   }
+  ]
+ },
+ {
+  "id": "gv-sit-6",
+  "name": "Therapy session",
+  "author": "Given Voice",
+  "email": "",
+  "isPublic": false,
+  "hidden": false,
+  "tiles": [
+   {
+    "id": "gv-6-p28",
+    "label": "When do I have therapy?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-6-p29",
+    "label": "Who do I have for therapy?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-6-p43",
+    "label": "Therapy went well!",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-6-p44",
+    "label": "I'm back from therapy.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   }
+  ]
+ },
+ {
+  "id": "gv-sit-7",
+  "name": "Family / visitor interaction",
+  "author": "Given Voice",
+  "email": "",
+  "isPublic": false,
+  "hidden": false,
+  "tiles": [
+   {
+    "id": "gv-7-p33",
+    "label": "Can I call Lauren?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-7-p38",
+    "label": "Thank you for everything, it means a lot.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-7-p40",
+    "label": "I love you!",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-7-p34",
+    "label": "I have a message to play for you.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-7-p35",
+    "label": "I have a video I would like to show you.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   }
+  ]
+ },
+ {
+  "id": "gv-sit-8",
+  "name": "Health update sharing",
+  "author": "Given Voice",
+  "email": "",
+  "isPublic": false,
+  "hidden": false,
+  "tiles": [
+   {
+    "id": "gv-8-p47",
+    "label": "I'm starting to feel better.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-8-p42",
+    "label": "I've had a rough couple of days.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-8-p43",
+    "label": "Therapy went well!",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-8-p41",
+    "label": "I had a great night.",
+    "backgroundColor": "rgb(255, 241, 118)"
+   }
+  ]
+ },
+ {
+  "id": "gv-sit-9",
+  "name": "Equipment issue",
+  "author": "Given Voice",
+  "email": "",
+  "isPublic": false,
+  "hidden": false,
+  "tiles": [
+   {
+    "id": "gv-9-p16",
+    "label": "Can you adjust my computer?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   },
+   {
+    "id": "gv-9-p33",
+    "label": "Can I call Lauren?",
+    "backgroundColor": "rgb(255, 241, 118)"
+   }
+  ]
+ }
+]

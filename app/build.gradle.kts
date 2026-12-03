@@ -34,6 +34,12 @@ android {
     }
 
     buildTypes {
+        // TEST ONLY (cboard-test branch): install as a SEPARATE app next to the real
+        // GivenVoice app (com.givenvoice.wearable.cboardtest), so nothing is uninstalled.
+        debug {
+            applicationIdSuffix = ".cboardtest"
+            versionNameSuffix = "-cboardtest"
+        }
         release {
             optimization {
                 enable = false
@@ -62,5 +68,6 @@ dependencies {
 
     implementation(fileTree("libs"))
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:2.7.0")
-    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")   // required for repeatOnLifecycle
+    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
+    implementation("androidx.webkit:webkit:1.12.1")   // TEST ONLY: Cboard voice script at document start   // required for repeatOnLifecycle
 }
